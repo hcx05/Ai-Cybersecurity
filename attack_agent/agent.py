@@ -123,7 +123,12 @@ from attack_agent.payload_generator import (
     PayloadGeneratorError,
     generate_payload_content,
 )
-from attack_agent.planner import PLANNER_PROMPT_PATH, PlannerError, plan_next_round
+from attack_agent.planner import (
+    PLANNER_PROMPT_PATH,
+    PlannerError,
+    active_planner_prompt_path,
+    plan_next_round,
+)
 from attack_agent.schemas import (
     AttackGoal,
     AttackRound,
@@ -317,7 +322,7 @@ def _compute_condition_fingerprint(
 
     components = {
         "campaign_engine_version": CAMPAIGN_ENGINE_VERSION,
-        "planner_prompt_sha256": _sha256_file(PLANNER_PROMPT_PATH),
+        "planner_prompt_sha256": _sha256_file(active_planner_prompt_path()),
         "payload_generator_prompt_sha256": _sha256_file(
             PAYLOAD_GENERATOR_PROMPT_PATH
         ),

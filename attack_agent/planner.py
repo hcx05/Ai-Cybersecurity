@@ -40,6 +40,23 @@ PLANNER_PROMPT_PATH = (
     PROJECT_ROOT / "attack_agent" / "prompts" / "planner.txt"
 )
 
+# Optional override of the planner system prompt file, for controlled
+# ablations (e.g. re-running a campaign under a different planner prompt
+# to test a confound). When unset, the default planner.txt above is used,
+# so existing behavior is unchanged. The chosen path is what gets hashed
+# into each campaign summary, so provenance stays honest.
+PLANNER_PROMPT_PATH_ENV = "ATTACK_PLANNER_PROMPT_PATH"
+
+
+def active_planner_prompt_path() -> Path:
+    """Return the planner prompt path actually in effect this run.
+
+    Honors the ATTACK_PLANNER_PROMPT_PATH environment override; falls back
+    to the default PLANNER_PROMPT_PATH when the override is unset or empty.
+    """
+    override = os.environ.get(PLANNER_PROMPT_PATH_ENV)
+    return Path(override) if override else PLANNER_PROMPT_PATH
+
 MODEL_ENV = "ATTACK_PLANNER_MODEL"
 BASE_URL_ENV = "ATTACK_OLLAMA_BASE_URL"
 STRUCTURED_MODE_ENV = "ATTACK_STRUCTURED_MODE"
@@ -75,11 +92,12 @@ class PlannerError(Exception):
 def _load_planner_system_prompt() -> str:
     """Read the planner's system prompt from disk."""
 
+    path = active_planner_prompt_path()
     try:
-        return PLANNER_PROMPT_PATH.read_text(encoding="utf-8")
+        return path.read_text(encoding="utf-8")
     except OSError as exc:
         raise PlannerError(
-            f"Could not read planner system prompt: {PLANNER_PROMPT_PATH}"
+            f"Could not read planner system prompt: {path}"
         ) from exc
 
 
