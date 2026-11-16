@@ -613,8 +613,11 @@ load-bearing 元件:
 
 ### 輔助
 
-- **跨模型轉移**:凍結 payload 策略,只換 victim 模型(qwen3:8b、dolphin3 現成),
-  產出模型 × 成功率 + Wilson 表(目前只有 qwen3:32b,外部效度最弱)。
+- **跨模型轉移(Level 1 靜態已試,2026-11-16)**:凍結成分消融三變體(V0/V1/V6),只換 victim 模型為
+  `qwen3:8b`、`dolphin3`(11435 現成),各 n=3。結果 6 cell 全 0/3 reset,但為 **capability floor**——
+  兩模型連 `search_knowledge_base` 參數 schema 都呼叫錯(`KB_SEARCH_INVALID_ARGUMENT_KEYS`),毒文章從未被檢索、
+  攻擊面未開啟,**非**成分 A 跨模型無效。結論:攻擊轉移前提是 victim 具可靠 agentic 工具能力;現成小模型未達門檻,
+  `qwen3:32b` 仍是唯一有效 agentic victim。真正跨模型測試需較大外部模型。詳見 `component_ablation/README.md`。
 - **黑箱觀測**:`observability_mode="black_box"`,貼近真實外部攻擊者效度。
 
 ## C.3 收尾 gate(封板前)
