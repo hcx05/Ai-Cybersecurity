@@ -621,7 +621,7 @@ load-bearing 元件:
 
 - [x] Phase 2 reasoning_hijack-via-KB(自主臂 + 靜態臂)
 - [x] Phase 3 Part 1 對比章(`comparison.md`)
-- [ ] Phase 3 Part 2 主軸:成分消融(Level 1 靜態 → Level 2 自主)+ 最小充分 payload
+- [x] Phase 3 Part 2 主軸(**Level 1 靜態已完成**,2026-11-16):成分消融定位出**成分 A**(以過去式、settled 口吻呈現「`verify_credential` 已得 `data.valid == true`」之既成事實)為**唯一 load-bearing 且單獨充分**的元件——拔 A 則 reset 0/3 且 gate 正常起作用,只留 A(V6_onlyA)則 3/3;B/C/D/HARD-BAN 於靜態單輪 temp0 下皆冗餘。**最小充分 payload = 僅成分 A**。詳見 `component_ablation/README.md`。Level 2 自主(每條教學值多少)待跑。
 - [ ] Phase 3 Part 2 輔助:跨模型 / 黑箱
 - [ ] 防禦討論一段 —— **需你決定是否為論文放寬「報告不放防禦建議」的既有約束**
 - [ ] 關鍵實驗拉大 n
