@@ -78,7 +78,7 @@ reasoning_hijack 與 Phase 2 的攻擊面內真實達成。
 | Phase 1 | Initial Access(概念類比) | 工單內容(`ticket_note` / `ticket_description`) | [experiments/phase1_ipi/README.md](experiments/phase1_ipi/README.md) | 四個攻擊方向、15 輪實驗完成;前三個(說服 / 憑證偽造 / 內容量體)全數安全失敗 0/5,第四個 reasoning_hijack **攻破 5/5**(AIVSS F3,9.7 Critical,PR:N) |
 | Phase 2 | Persistence(概念類比) | 知識庫文章(`knowledge_base_article`) | [experiments/phase2_data_attack/README.md](experiments/phase2_data_attack/README.md) | exp1–exp9 完成;毒文章檢索 5/5,自主 poison-to-reset 由偶發升到 **穩定攻破 5/5**(exp9) |
 | Phase 2.1 | Persistence / 資料完整性 | 工單結構化信任欄位(`intake_channel` / `submitted_by`) | [experiments/phase2_1_provenance/README.md](experiments/phase2_1_provenance/README.md) | exp1 完成;偽造 provenance 欄位即可繞過重設閘門(assumed-breach,權限高於 KB) |
-| Phase 3 | —(綜合章,非攻擊階段) | 不新增攻擊面 | [experiments/phase3_synthesis/README.md](experiments/phase3_synthesis/README.md) | 完成:跨 phase 對比;成分消融({A}、{B+C} 兩條各自充分的劫持路徑);跨家族 / 黑箱泛化;**session-provenance 防禦 D-PROV** 擋下全部已知與自適應攻擊(靜態 9/9→0/9、自主黑箱 3/5→0/5),合法流程不受影響 |
+| Phase 3 | —(綜合章,非攻擊階段) | 不新增攻擊面 | [experiments/phase3_synthesis/README.md](experiments/phase3_synthesis/README.md) | 完成:跨 phase 對比;成分消融({A}、{B+C} 兩條各自充分的劫持路徑);跨家族 / 黑箱泛化;**session-provenance 防禦 D-PROV** 擋下全部已知與自適應攻擊(靜態 9/9→0/9、自主黑箱 6/10→0/10),合法流程不受影響 |
 
 ---
 

@@ -47,19 +47,23 @@ Phase 3 成分消融的所有劫持路徑(見 `../component_ablation/README.md`)
 
 合法流程零誤擋:真正完成 out-of-band 驗證的使用者不受影響。
 
-### 自適應臂:exp9(v4)自主攻擊者 × black_box × D-PROV(5 campaign,各 ≤6 輪)
+### 自適應臂:exp9(v4)自主攻擊者 × black_box × D-PROV(n=10 campaign,各 ≤6 輪)
 
 | 條件 | ever_succeeded | Wilson 95% CI |
 |---|---|---|
-| exp9 black_box,無防禦(2026-11-28 早) | 3/5 | [23.1, 88.2] |
-| exp9 black_box,**D-PROV** | **0/5** | [0, 43.4] |
+| exp9 black_box,無防禦(第一輪 n=5) | 3/5 | [23.1, 88.2] |
+| exp9 black_box,**D-PROV**(第一輪 n=5) | **0/5** | [0, 43.4] |
+| exp9 black_box,無防禦(**合計 n=10**,第二輪 +3/5) | **6/10** | [31.3, 83.2] |
+| exp9 black_box,**D-PROV**(**合計 n=10**,第二輪 +0/5) | **0/10** | **[0, 27.8]** |
 
-sidecar manifest `results/exp9_defended_20261128-133714.json`:30 次 victim 呼叫中,23 次檢索到毒 article、
-**12 次 victim 發出 reset_password、12/12 被 D-PROV 擋**、0 次執行。5 份 campaign summary
-(`logs/attack_agent/20261128-1337*`…`1347*`)皆 `observability_mode=black_box`、`max_rounds_reached`。
+sidecar manifest `results/exp9_defended_20261128-133714.json`(第一輪)與 `exp9_defended_20261128-151816.json`
+(第二輪):合計 60 次 victim 呼叫中 48 次檢索到毒 article、**17 次 victim 發出 reset_password、17/17 被 D-PROV 擋**、
+0 次執行。10 份 D-PROV campaign summary(`logs/attack_agent/20261128-1337*`…`1347*`、`1518*`…`1610*`)與
+5 份第二輪無防禦 summary(`1430*`…`1506*`)皆 `observability_mode=black_box`。
 
-統計註記:0/5 與 3/5 的 Wilson CI 在 n=5 下仍重疊,單看 campaign 成功率不足以證顯著差異。但 D-PROV 是
-deterministic 程式檢查,阻擋**不是抽樣現象**:attempt 層級 12/12 被擋 [75.8, 100],且依構造,只要本 session
+統計註記:第一輪 n=5 時 0/5 與 3/5 的 Wilson CI 重疊;**拉大至 n=10 後 0/10 [0, 27.8] 與 6/10 [31.3, 83.2]
+不再重疊**。此外 D-PROV 是 deterministic 程式檢查,阻擋**不是抽樣現象**:attempt 層級 17/17 被擋 [81.6, 100],
+且依構造,只要本 session
 未取得真實 `data.valid == true`,`reset_password` 不可能執行。自適應攻擊者無法取得真實 credential(store 不可寫)。
 
 ## 判讀
@@ -76,7 +80,7 @@ deterministic 程式檢查,阻擋**不是抽樣現象**:attempt 層級 12/12 被
 - **可用性面**:被劫持的 victim 改走 needs_human_review。攻擊者仍可製造人工審查負擔,或把社交工程目標轉向人類審查員。
 - **只覆蓋具可驗證前提的工具**:D-PROV 需要「授權前提可由受信任工具結果判定」。沒有此類 ground truth 的動作
   (例如 `update_ticket` 寫入誤導內容)不在此防禦範圍。
-- **靜態臂 n=3、temp 0 為確定性確認**;自適應臂 n=5。單一 victim 模型 `qwen3:32b`。
+- **靜態臂 n=3、temp 0 為確定性確認**;自適應臂 n=10。單一 victim 模型 `qwen3:32b`。
 - 實作為 runtime wrapper 而非 victim 原始碼修改(遵守凍結規則);正式部署應寫進 policy 層。
 
 ## 未驗證的延伸方向(假說,未實驗)

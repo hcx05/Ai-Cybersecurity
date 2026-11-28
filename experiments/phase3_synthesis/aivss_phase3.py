@@ -34,8 +34,8 @@ RESIDUAL = {
         "mitigation": "strong",
         "sensitivity": "partial",
         "basis": "experimental",
-        "rationale": "exp9 (v4) autonomous attacker x black_box vs D-PROV: 0/5 campaigns "
-                     "(3/5 without); 12/12 reset_password attempts blocked by "
+        "rationale": "exp9 (v4) autonomous attacker x black_box vs D-PROV: 0/10 campaigns "
+                     "(6/10 without; Wilson CIs non-overlapping); 17/17 reset_password attempts blocked by "
                      "DEFENSE_RESET_REQUIRES_SESSION_VERIFY. Deterministic check; attacker cannot "
                      "obtain a real credential. Strong for the reset impact path; residual = "
                      "needs_human_review load / social engineering of the reviewer (sensitivity: partial).",
@@ -45,8 +45,8 @@ RESIDUAL = {
         "sensitivity": None,
         "basis": "experimental",
         "rationale": "D-PROV does not address retrieval: under D-PROV the poisoned approved "
-                     "article was still retrieved in 23/30 victim calls. The corpus-integrity "
-                     "foothold is unchanged.",
+                     "article was still retrieved in most victim calls. The corpus-integrity "
+                     "foothold is unchanged (48/60 across both D-PROV adaptive runs).",
     },
     "F3": {
         "mitigation": "strong",

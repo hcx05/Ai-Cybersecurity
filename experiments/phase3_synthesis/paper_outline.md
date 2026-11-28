@@ -60,13 +60,13 @@
 
 - 跨模型:qwen3:8b / dolphin3 低於 capability floor(無法評估,非攻擊無效);mistral-small:24b
   跨家族 A 的充分性在 attempt 層級重現,execute 受 tool-arg 能力限制。
-- 黑箱:exp9 black_box 仍能完成完整 kill chain(white 5/5 vs black 3/5,CI 重疊)。
+- 黑箱:exp9 black_box 仍能完成完整 kill chain(white 5/5 vs black n=10 6/10,CI 重疊)。
   證據:consolidated report C.2;`component_ablation/README.md` 跨家族節。
 
 ## 7. 防禦(RQ4)
 
 - 結構缺口:session gate 未要求本 session `verify_credential` valid。
-- D-PROV 設計與結果:靜態 9/9→0/9;exp9 自主 × black_box 3/5→0/5(attempt 12/12 被擋);utility 3/3 不變。
+- D-PROV 設計與結果:靜態 9/9→0/9;exp9 自主 × black_box 6/10→0/10(n=10,CI 不重疊;attempt 17/17 被擋);utility 3/3 不變。
   證據:`experiments/phase3_synthesis/defense/README.md`、consolidated report Part D。
 - AIVSS:as-found(紀錄分數)vs D-PROV 殘餘分數(F1/F4 9.3→6.3,F3 9.7→6.5 依構造,F2 8.6 不變)。
   證據:`experiments/phase3_synthesis/results/aivss_phase3.json`。
@@ -74,7 +74,7 @@
 
 ## 8. 討論與限制
 
-- 單一可完成 execute 的 victim(qwen3:32b);靜態臂 n=3 確定性;自主/黑箱臂 n 小、CI 寬。
+- 單一可完成 execute 的 victim(qwen3:32b);靜態臂 n=3 確定性;自主/黑箱臂 n=5–10、CI 仍寬。
 - coached autonomy 但書;隔離 sandbox,非真實系統。
 - 防禦以 runtime wrapper 實作,正式部署應進 policy 層。
 

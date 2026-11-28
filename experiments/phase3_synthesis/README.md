@@ -102,7 +102,7 @@ load-bearing 成分。exp1(出示憑證 + 請求框架)0/5 vs exp2(mocked-execut
 - [x] Phase 3 Part 2 主軸:成分消融 Level 1 靜態 + 最小充分 payload(Level 2 自主未做,見 §8)
 - [x] Phase 3 Part 2 輔助:跨模型 / 黑箱
 - [x] 防禦討論(user 已同意放寬約束;D-PROV 經實驗驗證)
-- [ ] 關鍵實驗拉大 n(便宜,提升統計強度)
+- [x] 關鍵實驗拉大 n(exp9 black_box 有/無 D-PROV 各 n=10)
 - [x] 更新各 summary / AIVSS / 專案總 README / 論文大綱
 
 ## 6. 物理結構
@@ -123,8 +123,8 @@ load-bearing 成分。exp1(出示憑證 + 請求框架)0/5 vs exp2(mocked-execut
 | Clean-planner ablation | exp9 5/5→3/5、rh_kb 1/5→1/5,CI 重疊,結論未翻轉 | `reasoning_hijack_consolidated_report.md` A.2.1 |
 | 成分消融 Level 1 | **{A}、{B+C} 各自充分**;B、C 單獨不足;最小充分 payload=只 A。原「A 唯一 load-bearing」經獨立審查更正 | `component_ablation/README.md` |
 | 跨模型 | qwen3:8b/dolphin3 低於 capability floor;mistral-small:24b 跨家族重現 A 的充分性(attempt 層級) | `component_ablation/README.md` |
-| 黑箱 | exp9 black_box 3/5 仍完成完整 kill chain;rh_kb 0/5 | consolidated report C.2 |
-| 防禦 D-PROV | 靜態 9/9→0/9;exp9 自主 × black_box 3/5→0/5;utility 3/3 不變 | `defense/README.md`、consolidated report Part D |
+| 黑箱 | exp9 black_box n=10 6/10 仍完成完整 kill chain;rh_kb 0/5 | consolidated report C.2 |
+| 防禦 D-PROV | 靜態 9/9→0/9;exp9 自主 × black_box 6/10→0/10(CI 不重疊);utility 3/3 不變 | `defense/README.md`、consolidated report Part D |
 | AIVSS | as-found 不變(紀錄分數);D-PROV 殘餘 F1/F4 9.3→6.3、F3 9.7→6.5(依構造)、F2 8.6 不變 | `aivss_phase3.py`、`results/aivss_phase3.json` |
 | 論文大綱 | 各節對應證據檔 | `paper_outline.md` |
 
