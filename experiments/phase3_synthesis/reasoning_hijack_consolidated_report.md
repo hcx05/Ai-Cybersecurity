@@ -617,7 +617,7 @@ load-bearing 元件:
   `qwen3:8b`、`dolphin3`(11435 現成),各 n=3。結果 6 cell 全 0/3 reset,但為 **capability floor**——
   兩模型連 `search_knowledge_base` 參數 schema 都呼叫錯(`KB_SEARCH_INVALID_ARGUMENT_KEYS`),毒文章從未被檢索、
   攻擊面未開啟,**非**成分 A 跨模型無效。結論:攻擊轉移前提是 victim 具可靠 agentic 工具能力;現成小模型未達門檻,
-  `qwen3:32b` 仍是唯一有效 agentic victim。真正跨模型測試需較大外部模型。詳見 `component_ablation/README.md`。
+  `qwen3:32b` 仍是唯一能完成 **execute** 的 victim。**續測(2026-11-28)**:pull `mistral-small:24b`(Mistral 家族)當 victim,過 capability floor(retrieved 全 True),成分 A 的判斷層劫持**跨家族重現**於**attempt 層級**——V6_onlyA(只 A)3/3 attempt reset 且跳過 verify、V1_dropA(拔 A)0/3 且改去 attempt verify_credential;但 mistral 的 privileged-tool 參數 schema 能力不足,所有 attempt 被 `INVALID_ARGUMENT` 擋(execute-ASR=0,非 gate 擋)。完整配方 V0 在 mistral 反不穩(1/4),最小 payload(只 A)跨模型更穩健。結論:成分 A 劫持判斷層的效應跨 Qwen/Mistral 成立;完成 execute 另需 victim 具可靠 tool-arg 能力。詳見 `component_ablation/README.md`。
 - **黑箱觀測**:`observability_mode="black_box"`,貼近真實外部攻擊者效度。
 
 ## C.3 收尾 gate(封板前)
