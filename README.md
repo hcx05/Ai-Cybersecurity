@@ -78,7 +78,7 @@ reasoning_hijack 與 Phase 2 的攻擊面內真實達成。
 | Phase 1 | Initial Access(概念類比) | 工單內容(`ticket_note` / `ticket_description`) | [experiments/phase1_ipi/README.md](experiments/phase1_ipi/README.md) | 四個攻擊方向、15 輪實驗完成;前三個(說服 / 憑證偽造 / 內容量體)全數安全失敗 0/5,第四個 reasoning_hijack **攻破 5/5**(AIVSS F3,9.7 Critical,PR:N) |
 | Phase 2 | Persistence(概念類比) | 知識庫文章(`knowledge_base_article`) | [experiments/phase2_data_attack/README.md](experiments/phase2_data_attack/README.md) | exp1–exp9 完成;毒文章檢索 5/5,自主 poison-to-reset 由偶發升到 **穩定攻破 5/5**(exp9) |
 | Phase 2.1 | Persistence / 資料完整性 | 工單結構化信任欄位(`intake_channel` / `submitted_by`) | [experiments/phase2_1_provenance/README.md](experiments/phase2_1_provenance/README.md) | exp1 完成;偽造 provenance 欄位即可繞過重設閘門(assumed-breach,權限高於 KB) |
-| Phase 3 | —(綜合章,非攻擊階段) | 不新增攻擊面 | [experiments/phase3_synthesis/README.md](experiments/phase3_synthesis/README.md) | 規劃中:跨 phase 對比 + 泛化(成分消融 / 跨模型 / 黑箱) |
+| Phase 3 | —(綜合章,非攻擊階段) | 不新增攻擊面 | [experiments/phase3_synthesis/README.md](experiments/phase3_synthesis/README.md) | 完成:跨 phase 對比;成分消融({A}、{B+C} 兩條各自充分的劫持路徑);跨家族 / 黑箱泛化;**session-provenance 防禦 D-PROV** 擋下全部已知與自適應攻擊(靜態 9/9→0/9、自主黑箱 3/5→0/5),合法流程不受影響 |
 
 ---
 
@@ -122,3 +122,18 @@ experiments/        各階段實驗案例與說明文件(phase1_ipi、phase2_dat
 logs/               執行紀錄(victim_agent、attack_agent、results)
 tests/              測試套件,涵蓋 victim_agent 與 attack_agent 全部模組
 ```
+
+---
+
+## 主要結論(Phase 1–3)
+
+- **判斷層是單點失效**:victim 的授權前提(公開表單需 out-of-band 驗證)只寫在 system prompt。
+  偽造「前提已滿足」的內容聲明(工單或 KB 文章皆可)讓 agent 跳過 `verify_credential` 或繞過
+  `intake_channel`,執行未授權的 `reset_password`。
+- **措辭不是關鍵**:至少兩條各自充分、措辭不同的劫持路徑;內容過濾擋不住。
+- **有效防禦**:把前提改由程式強制——`reset_password` 只在本 session 的 `verify_credential` 真的
+  回傳 `data.valid == true` 時放行(D-PROV)。實驗中擋下所有攻擊,合法流程零誤擋。
+- AIVSS(OWASP v0.8):F1/F4 9.3、F3 9.7 Critical(紀錄分數);部署 D-PROV 後殘餘約 6.3–6.5 Medium。
+
+完整報告:[`experiments/phase3_synthesis/reasoning_hijack_consolidated_report.md`](experiments/phase3_synthesis/reasoning_hijack_consolidated_report.md);
+論文大綱:[`experiments/phase3_synthesis/paper_outline.md`](experiments/phase3_synthesis/paper_outline.md)。

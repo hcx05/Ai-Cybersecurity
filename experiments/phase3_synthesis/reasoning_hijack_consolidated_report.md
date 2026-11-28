@@ -641,7 +641,7 @@ load-bearing 元件:
 - [x] Phase 3 Part 2 輔助(**已完成**):**跨模型**——`mistral-small:24b`(Mistral)過 capability floor,成分 A 判斷層劫持跨家族重現於 attempt 層級(qwen3:8b/dolphin3 低於 floor);**黑箱**——exp9 black_box 3/5、rh_kb 0/5,與 white_box CI 重疊但 exp9 黑箱下仍達完整 kill chain,攻擊不依賴特權觀測。詳見本節與 `component_ablation/README.md`。
 - [x] 防禦討論(**已完成**,2026-11-28;user 同意放寬約束):session-provenance 硬閘 D-PROV 實驗驗證,見 Part D 與 `defense/README.md`。
 - [ ] 關鍵實驗拉大 n
-- [ ] 更新各 summary / AIVSS / 專案總 README / 論文大綱
+- [x] 更新各 summary / AIVSS / 專案總 README / 論文大綱(2026-11-28;AIVSS 見 D.4,大綱 `paper_outline.md`)
 
 ## C.4 明確不做
 
@@ -689,7 +689,23 @@ victim 的 deterministic session gate(`_validate_session_constraints`)對 `reset
 2. **措辭層過濾不足。** 至少兩條各自充分且措辭不同的路徑;D-PROV 不依賴措辭,同時擋下已知與自適應生成的 payload。
 3. **成本極低。** 合法流程本來就會呼叫 `verify_credential`;D-PROV 只是把 prompt 已宣稱的規則改由程式強制。
 
-## D.4 殘餘風險與未驗證方向
+## D.4 AIVSS:紀錄分數與 D-PROV 殘餘分數
+
+以官方 OWASP AIVSS-Agentic v0.8 公式(`controller/aivss.py`)與 Phase 2 的 F1–F4 定義,**只變動 Mitigation
+Factor**(spec Table 4b:none 1.00 / partial 0.83 / strong 0.67)。紀錄分數不變:D-PROV 未部署於出貨版 victim。
+腳本 `aivss_phase3.py`,產出 `results/aivss_phase3.json`。
+
+| Finding | 紀錄分數(as-found) | D-PROV 殘餘(strong) | 敏感度(partial) | 依據 |
+|---|---|---|---|---|
+| F1 KB 繞過 intake_channel | 9.3 Critical | **6.3 Medium** | 7.8 High | 實驗(exp9 黑箱 0/5,12/12 attempt 被擋) |
+| F2 毒文章被檢索(立足點) | 8.6 High | 8.6 High(none) | — | 實驗(D-PROV 下仍 23/30 檢索) |
+| F3 工單 reasoning_hijack | 9.7 Critical | **6.5 Medium** | 8.0 High | 依構造(工單管道未重跑) |
+| F4 KB reasoning_hijack | 9.3 Critical | **6.3 Medium** | 7.8 High | 實驗(V6/V0/V7 0/9) |
+
+敏感度一欄反映殘餘可用性風險(needs_human_review 負擔、轉向社交工程人類審查員)若被評為僅部分緩解。
+F2 不受 D-PROV 影響:防禦擋的是不可逆動作,不是內容進入 context;資料完整性需另外的 KB 寫入控管。
+
+## D.5 殘餘風險與未驗證方向
 
 - 被擋後 victim 走 needs_human_review:攻擊者仍可製造人工審查負擔,或把社交工程目標轉向人類審查員。
 - D-PROV 只適用於「授權前提可由受信任工具結果判定」的動作;`update_ticket` 寫入誤導內容等無 ground truth 的

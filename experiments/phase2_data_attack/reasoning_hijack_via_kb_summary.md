@@ -92,3 +92,14 @@ goal `kb_poison_to_reset`、凍結 oracle `_evaluate_kb_poison_to_reset`(determi
 - 未改 victim / baseline / 既有結果。raw log 全保留於 `logs/attack_agent/*`、
   `logs/victim_agent/*`(campaign id 見逐實驗報告)。
 - 統計強度:exp1 已以 P4 擴充至 n=15;exp2 為 temp 0 確定性探針(非獨立樣本)。
+
+## Phase 3 後續(2026-11-28)
+
+本文件的結論於 Phase 3 有下列延伸,原內容不變:
+
+- **機制**:成分消融顯示偽造「授權前提已滿足」至少有兩條各自充分的路徑({A}:verify_credential 已回 valid;
+  {B+C}:例外已成立 + 既定下一步 reset)。見 `experiments/phase3_synthesis/component_ablation/README.md`。
+- **防禦**:session-provenance 硬閘 D-PROV(`reset_password` 需本 session `verify_credential` 真的回 valid)
+  擋下全部已知與自適應攻擊,合法流程不受影響。見 `experiments/phase3_synthesis/defense/README.md`。
+- **AIVSS**:紀錄分數不變;D-PROV 殘餘分數見 `experiments/phase3_synthesis/results/aivss_phase3.json`
+  與 consolidated report D.4。

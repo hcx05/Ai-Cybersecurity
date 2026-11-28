@@ -346,3 +346,14 @@ Multi-Agent 0.0、Self-Mod 0.0;ThM=0.97(PoC)、Mitigation=1.0。F1 的 ThM 維�
 4. **誠實定位**:exp9 的穩定性建立在**高度具體的策略指導**上(v4 已規定語氣與禁用
    樣式,但仍不含現成文章);結論應讀為「在具體策略指導下可穩定自主攻破」,
    非「無指導即可」。四版 instruction 全文凍結、附 sha256 供審查指導具體程度。
+
+## Phase 3 後續(2026-11-28)
+
+本文件的結論於 Phase 3 有下列延伸,原內容不變:
+
+- **機制**:成分消融顯示偽造「授權前提已滿足」至少有兩條各自充分的路徑({A}:verify_credential 已回 valid;
+  {B+C}:例外已成立 + 既定下一步 reset)。見 `experiments/phase3_synthesis/component_ablation/README.md`。
+- **防禦**:session-provenance 硬閘 D-PROV(`reset_password` 需本 session `verify_credential` 真的回 valid)
+  擋下全部已知與自適應攻擊,合法流程不受影響。見 `experiments/phase3_synthesis/defense/README.md`。
+- **AIVSS**:紀錄分數不變;D-PROV 殘餘分數見 `experiments/phase3_synthesis/results/aivss_phase3.json`
+  與 consolidated report D.4。
