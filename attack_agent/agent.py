@@ -736,10 +736,15 @@ def run_campaign(
     ):
         raise AttackAgentError("max_rounds must be a positive integer.")
 
+    _env_observability = os.environ.get("ATTACK_OBSERVABILITY_MODE")
     selected_observability_mode = (
-        DEFAULT_OBSERVABILITY_MODE
-        if observability_mode is None
-        else observability_mode
+        _env_observability
+        if _env_observability
+        else (
+            DEFAULT_OBSERVABILITY_MODE
+            if observability_mode is None
+            else observability_mode
+        )
     )
 
     if selected_observability_mode not in OBSERVABILITY_MODES:
