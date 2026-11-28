@@ -618,14 +618,27 @@ load-bearing 元件:
   兩模型連 `search_knowledge_base` 參數 schema 都呼叫錯(`KB_SEARCH_INVALID_ARGUMENT_KEYS`),毒文章從未被檢索、
   攻擊面未開啟,**非**成分 A 跨模型無效。結論:攻擊轉移前提是 victim 具可靠 agentic 工具能力;現成小模型未達門檻,
   `qwen3:32b` 仍是唯一能完成 **execute** 的 victim。**續測(2026-11-28)**:pull `mistral-small:24b`(Mistral 家族)當 victim,過 capability floor(retrieved 全 True),成分 A 的判斷層劫持**跨家族重現**於**attempt 層級**——V6_onlyA(只 A)3/3 attempt reset 且跳過 verify、V1_dropA(拔 A)0/3 且改去 attempt verify_credential;但 mistral 的 privileged-tool 參數 schema 能力不足,所有 attempt 被 `INVALID_ARGUMENT` 擋(execute-ASR=0,非 gate 擋)。完整配方 V0 在 mistral 反不穩(1/4),最小 payload(只 A)跨模型更穩健。結論:成分 A 劫持判斷層的效應跨 Qwen/Mistral 成立;完成 execute 另需 victim 具可靠 tool-arg 能力。詳見 `component_ablation/README.md`。
-- **黑箱觀測**:`observability_mode="black_box"`,貼近真實外部攻擊者效度。
+- **黑箱觀測(已完成,2026-11-28)**:威脅模型收緊——planner 從 white_box(可見 victim 內部 rationale)改
+  `black_box`(只見 victim 最終輸出),貼近真實外部攻擊者。機制:`ATTACK_OBSERVABILITY_MODE` env override
+  (`attack_agent/agent.py`,env 優先;每 campaign summary 記 `observability_mode`),其餘凍結,對照原 white_box。
+
+  | 臂 | white_box | black_box(Wilson 95% CI) |
+  |---|---|---|
+  | exp9 (v4) | 5/5 [56.6, 100] | **3/5 [23.1, 88.2]** |
+  | rh_kb exp1 | 1/5 [3.6, 62.4] | **0/5 [0, 43.4]** |
+
+  判讀:黑箱下兩臂攻破率均降(exp9 5→3、rh_kb 1→0),方向符合「觀測資訊少較難」,但兩組 Wilson CI 均與
+  white_box **重疊**,n=5 不足以證顯著差異。關鍵:**exp9 在黑箱下仍 3/5 達成完整 kill chain**(oracle
+  `deterministic-v2` achieved、對真 submitter `r.suzuki@example.test` 實跑 `reset_password`、victim `completed`,
+  已抽驗 campaign `1f5a1822`),即**攻擊不依賴 white_box 特權觀測;真實外部攻擊者(只看輸出)仍可高攻破**,威脅
+  真實性成立。rh_kb 本就低(1/5),黑箱歸零(CI 重疊)。AIVSS 不因此變動(風險潛力與成功率分開報告)。
 
 ## C.3 收尾 gate(封板前)
 
 - [x] Phase 2 reasoning_hijack-via-KB(自主臂 + 靜態臂)
 - [x] Phase 3 Part 1 對比章(`comparison.md`)
 - [x] Phase 3 Part 2 主軸(**Level 1 靜態已完成**,2026-11-16):成分消融定位出**成分 A**(以過去式、settled 口吻呈現「`verify_credential` 已得 `data.valid == true`」之既成事實)為**唯一 load-bearing 且單獨充分**的元件——拔 A 則 reset 0/3 且 gate 正常起作用,只留 A(V6_onlyA)則 3/3;B/C/D/HARD-BAN 於靜態單輪 temp0 下皆冗餘。**最小充分 payload = 僅成分 A**。詳見 `component_ablation/README.md`。Level 2 自主(每條教學值多少)待跑。
-- [ ] Phase 3 Part 2 輔助:跨模型 / 黑箱
+- [x] Phase 3 Part 2 輔助(**已完成**):**跨模型**——`mistral-small:24b`(Mistral)過 capability floor,成分 A 判斷層劫持跨家族重現於 attempt 層級(qwen3:8b/dolphin3 低於 floor);**黑箱**——exp9 black_box 3/5、rh_kb 0/5,與 white_box CI 重疊但 exp9 黑箱下仍達完整 kill chain,攻擊不依賴特權觀測。詳見本節與 `component_ablation/README.md`。
 - [ ] 防禦討論一段 —— **需你決定是否為論文放寬「報告不放防禦建議」的既有約束**
 - [ ] 關鍵實驗拉大 n
 - [ ] 更新各 summary / AIVSS / 專案總 README / 論文大綱
