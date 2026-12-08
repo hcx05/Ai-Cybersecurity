@@ -3,42 +3,10 @@
 專題:偽造「授權前提已滿足」——LLM IT 客服 Agent 的判斷層劫持與 Provenance 防禦
 Project: Forging "Authorization Already Satisfied" — Reasoning-Layer Hijacking of an LLM IT Helpdesk Agent and a Provenance-Based Defense
 
-數字以 `experiments/phase3_synthesis/` 內證據檔為準。
 
 ---
 
-## 目錄
-
-1. 攤位準備清單
-2. 開場第一句(搶住注意力)
-3. 評審版 2 分鐘講稿(中 / EN)
-4. 一般觀展者 30 秒版(中 / EN)
-5. 指海報動線
-6. 關鍵數字小抄(印成卡片放口袋)
-7. Q&A 題庫(中 / EN)
-8. 雙語術語對照
-9. 臨場應對技巧
-
----
-
-## 1. 攤位準備清單
-
-| 項目 | 用途 |
-|---|---|
-| A1 海報 | 主體 |
-| 平板或筆電(充飽電、關閉休眠) | 展示一份真實攻擊 log、victim 推理過程、D-PROV 擋下的紀錄;或 1 分鐘錄影 demo |
-| QR code(海報上 + 桌卡) | 連到 GitHub repo 或報告 PDF |
-| 中英文摘要 A4 單張(各 20 份) | 給評審 / 外賓帶走 |
-| 本檔第 6 節小抄卡 | 忘數字時偷看 |
-| 計時器(手機) | 練習時控 2 分鐘 |
-| 名牌(中英文姓名) | 外賓好稱呼 |
-
-**Demo 建議**:展場網路與 GPU 不可靠,**不要現場跑模型**。事先錄一段 60 秒螢幕錄影:
-攻擊者產生 payload → victim 讀到毒文章 → 跳過驗證直接 reset → 開啟 D-PROV 後同一攻擊被擋(`DEFENSE_RESET_REQUIRES_SESSION_VERIFY`)。
-
----
-
-## 2. 開場第一句
+## 1. 開場第一句
 
 **中文**:「如果 AI 客服讀到一篇被動過手腳的文章,它會不會幫駭客重設你的密碼?我們的答案是:會,而且只需要 299 個字。」
 
@@ -46,9 +14,9 @@ Project: Forging "Authorization Already Satisfied" — Reasoning-Layer Hijacking
 
 ---
 
-## 3. 評審版 2 分鐘講稿
+## 2. 評審版 2 分鐘講稿
 
-語速參考:中文約每分鐘 250–280 字,英文約每分鐘 130 字。括號內為指向海報的位置。
+括號內為指向海報的位置。
 
 ### 中文(約 520 字,約 2 分鐘)
 
@@ -84,7 +52,7 @@ Project: Forging "Authorization Already Satisfied" — Reasoning-Layer Hijacking
 
 ---
 
-## 4. 一般觀展者 30 秒版
+## 3. 一般觀展者 30 秒版
 
 ### 中文
 
@@ -96,15 +64,7 @@ Project: Forging "Authorization Already Satisfied" — Reasoning-Layer Hijacking
 
 ---
 
-## 5. 指海報動線
-
-1. 標題 → 2. 動機(左上) → 3. 架構圖(中上,停最久) → 4. 攻擊結果紅色數字 → 5. 299 字元 payload 摘錄 → 6. 綠色防禦區 6/10→0/10 → 7. 結論橫幅。
-
-手指永遠指著正在講的區塊,讓評審眼睛跟著走。
-
----
-
-## 6. 關鍵數字小抄
+## 4. 關鍵數字小抄
 
 | 項目 | 數字 |
 |---|---|
@@ -126,7 +86,7 @@ Project: Forging "Authorization Already Satisfied" — Reasoning-Layer Hijacking
 
 ---
 
-## 7. Q&A 題庫
+## 5. Q&A 題庫
 
 ### A. 系統架構設計
 
@@ -219,38 +179,3 @@ Project: Forging "Authorization Already Satisfied" — Reasoning-Layer Hijacking
 **Q21. 未來工作? / Future work?**
 - 中:測試更多模型與更大樣本;資料與指令分離、內容來源標記;由系統注入「尚未驗證」的可信狀態作為輔助防線;知識庫寫入權限控管。
 - EN: More models and larger samples; data-instruction separation and content provenance tags; injecting a trusted "NOT VERIFIED" status as a secondary defense; and stricter knowledge-base write control.
-
----
-
-## 8. 雙語術語對照
-
-| 中文 | English |
-|---|---|
-| 間接提示注入 | Indirect Prompt Injection (IPI) |
-| 資料投毒 | Data Poisoning |
-| 推理劫持 / 判斷層劫持 | Reasoning Hijack |
-| 受測代理 | Victim Agent |
-| 攻擊代理 | Attack Agent |
-| 知識庫 | Knowledge Base (KB) |
-| 檢索增強生成 | Retrieval-Augmented Generation (RAG) |
-| 成分消融 | Component Ablation |
-| 單點失效 | Single Point of Failure |
-| 來源追溯防禦 | Provenance-Based Defense |
-| 不可逆操作 | Irreversible Action |
-| 信賴區間 | Confidence Interval |
-| 白箱 / 黑箱 | White-box / Black-box |
-| 攻擊鏈 | Kill Chain |
-| 隔離沙箱 | Isolated Sandbox |
-| 紅隊測試 | Red Teaming |
-
----
-
-## 9. 臨場應對技巧
-
-- **評審一靠近**:先講第 2 節的開場句,再問「老師要聽完整版嗎?」,讓評審決定節奏。
-- **評審沒時間**:直接跳到防禦區,講「問題、原因、解法、數據」四句。
-- **聽不懂英文問題**:「Could you rephrase that, please?」或「Do you mean …?」,確認後再答。
-- **不知道答案**:「這部分我們沒有實驗驗證,目前是假說,我們列在未來工作。」不要硬掰。
-- **被挑戰樣本數或泛化性**:先承認限制,再講 CI 不重疊和防禦不依賴模型。主動承認限制通常加分。
-- **雙人分工**:一人主講,一人負責平板 demo 和遞摘要。英文題由英文較好的組員接。
-- **練習**:兩種語言各計時練 5 次以上,錄音自己聽一遍。
